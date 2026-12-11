@@ -88,12 +88,14 @@
 // export default Navbar;
 
 import { Link, useNavigate } from 'react-router-dom';
-import { FaTrain, FaUser, FaSignOutAlt, FaUserShield } from 'react-icons/fa';
+import { FaTrain, FaUser, FaSignOutAlt, FaUserShield, FaSun, FaMoon } from 'react-icons/fa';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { motion } from 'framer-motion';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -150,6 +152,24 @@ const Navbar = () => {
             >
               <FaUserShield />
               Admin Panel
+            </button>
+
+            {/* Light / Dark toggle */}
+            <button
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="theme-toggle w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
+            >
+              <motion.span
+                key={isDark ? 'moon' : 'sun'}
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                transition={{ duration: 0.3 }}
+                className="flex"
+              >
+                {isDark ? <FaSun /> : <FaMoon />}
+              </motion.span>
             </button>
 
             {/* User Section */}

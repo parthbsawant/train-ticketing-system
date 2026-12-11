@@ -202,6 +202,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 
 import Navbar from './components/Navbar';
 import Loader from './components/Loader';
@@ -278,17 +279,33 @@ function AppRoutes() {
   );
 }
 
+function ThemedToaster() {
+  const { isDark } = useTheme();
+  return (
+    <Toaster
+      position="top-right"
+      toastOptions={{
+        style: isDark
+          ? { background: '#1f2937', color: '#f3f4f6', border: '1px solid #374151' }
+          : {},
+      }}
+    />
+  );
+}
+
 function App() {
   return (
-    <AuthProvider>
-      <Router>
-        <div className="min-h-screen bg-gray-50">
-          <Navbar />
-          <AppRoutes />
-          <Toaster position="top-right" />
-        </div>
-      </Router>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <Router>
+          <div className="min-h-screen bg-gray-50 transition-colors duration-300">
+            <Navbar />
+            <AppRoutes />
+            <ThemedToaster />
+          </div>
+        </Router>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 

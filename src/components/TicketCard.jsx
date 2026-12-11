@@ -6,7 +6,16 @@ import html2canvas from 'html2canvas';
 const TicketCard = ({ booking, train }) => {
   const handleDownloadPDF = async () => {
     const ticketElement = document.getElementById('ticket-content');
-    const canvas = await html2canvas(ticketElement, { scale: 2 });
+    // Always export the PDF in light mode, even if the site is in dark mode
+    const root = document.documentElement;
+    const wasDark = root.classList.contains('dark');
+    if (wasDark) root.classList.remove('dark');
+    let canvas;
+    try {
+      canvas = await html2canvas(ticketElement, { scale: 2, backgroundColor: '#ffffff' });
+    } finally {
+      if (wasDark) root.classList.add('dark');
+    }
     const imgData = canvas.toDataURL('image/png');
 
     const pdf = new jsPDF('p', 'mm', 'a4');
